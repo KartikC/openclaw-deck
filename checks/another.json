@@ -1,0 +1,17 @@
+[
+  {
+    "gift": "whistle",
+    "place": "to the top shelf",
+    "sources": [
+      "before",
+      "after"
+    ]
+  },
+  {
+    "gift": "book",
+    "place": "behind the cushions",
+    "sources": [
+      "before"
+    ]
+  }
+]

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where’s the train? · Kaveri Capture</title>
+<meta name="description" content="Santa put a train in a suitcase. Alice moved it without saying what it was. An OpenClaw experiment on Apple Watch and iPhone Duo.">
+<meta property="og:title" content="Where’s the train?">
+<meta property="og:image" content="https://kartikc.github.io/kaveri-gifts/poster.jpg">
+<meta property="og:image:alt" content="Santa checks his Watch while Alice holds up three gift cards on the open Duo.">
+<meta property="og:description" content="Three Watch notes, one missing train and an elf who needed her suitcase back. Watch the 47-second film.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#101934">
+<link rel="icon" href="art/train.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101934;color:#fff9e1;font:17px/1.5 system-ui,-apple-system,sans-serif}
+main{max-width:1040px;margin:auto;padding:0 clamp(15px,4vw,38px) 56px}
+header,nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:22px 0 18px;font-size:15px}a{color:#91e9ff;text-underline-offset:4px}
+strong,h1,h2,h3,button{font-family:ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;font-weight:800}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,6vw,64px);line-height:1.08;letter-spacing:-.045em}
+h2{font-size:clamp(25px,4vw,40px);line-height:1.18;letter-spacing:-.035em}
+p{color:#c7d7f5;max-width:70ch}video{display:block;width:100%;aspect-ratio:16/9;background:#080b18;border-radius:18px;box-shadow:0 6px #060d21}section{padding-top:36px}nav{justify-content:flex-start;margin-top:18px;gap:9px}
+button,.link{font-size:15px;border-radius:24px;cursor:pointer;padding:11px 17px;border:1px solid #637297;color:#fff;background:#202c4e;text-decoration:none;display:inline-block;font-weight:700}
+button[aria-pressed=true]{color:#101934;background:#ffdb4b;border-color:#ffdb4b}button:hover,.link:hover{border-color:white}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #83fade;outline-offset:3px}
+#about{margin:13px 0 0}.cases{border-top:1px solid #39486e;margin-top:38px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+article{padding:18px;border-radius:18px;color:#10223a;background:#f5f7f6;box-shadow:0 6px #080f25}
+article img{width:100%;height:148px;object-fit:contain}article h3{color:#ac1032;font-size:20px}article p{font-size:23px;color:#10223a;font-weight:750;letter-spacing:-.035em}
+small{font-size:14px;color:#52657e}.wide{grid-column:1/-1}.wide p{font-size:18px;margin-top:6px}
+#explain{margin:22px 0 0;min-height:52px;color:#e0eaff}
+details{border-block:1px solid #39486e;margin:28px 0}summary{cursor:pointer;font-weight:700;padding:16px 0}
+article details{clear:both;margin:12px 0 0;border:0;border-top:1px solid #d2dbe3}
+article summary{padding:12px 0 2px;color:#385170;font-size:15px}
+article blockquote{margin:12px 0 2px;font-size:15px;line-height:1.45;letter-spacing:0;font-weight:450}
+article blockquote strong{color:#a30c31;display:block;font-size:14px}
+article a:focus-visible,article summary:focus-visible{outline-color:#992a3a}
+.item{border-top:1px solid #39486e;padding:18px 0;display:grid;gap:15px;grid-template-columns:1fr 300px;align-items:center}
+.item strong{color:#ffdf6f}.item audio{max-width:100%}code{color:#90f5d4;font-size:.94em}
+footer{font-size:15px;margin-top:30px;color:#becef2}
+@media(max-width:680px){.cards{grid-template-columns:1fr}article img{float:left;width:94px;height:83px;margin-right:12px}article{padding:12px}article p{font-size:19px}.item{grid-template-columns:minmax(0,1fr)}nav{gap:7px}button,.link{font-size:14px;padding:10px 13px}header{font-size:14px}section{padding-top:27px}#explain{min-height:0}video{border-radius:10px}}
+</style>
+<main>
+<header><strong>Kaveri Capture × OpenClaw</strong><a href="https://github.com/KartikC/kaveri-gifts">Source code ↗</a></header>
+<video id="film" aria-label="Where’s the train?" controls playsinline preload="none" poster="poster.jpg" src="train.mp4"><track src="train.vtt" kind="captions" srclang="en" label="English"></video>
+<nav aria-label="Choose a video">
+<button id="story" aria-pressed="true">The short film · 0:47</button>
+<button id="proof" aria-pressed="false">How it ran · 0:35</button>
+<a class="link" id="mp4" href="train.mp4" download>Download MP4</a>
+</nav>
+<section>
+<h1>Where’s the train?</h1>
+<p id="about">Santa hid it in a suitcase. Alice needed the suitcase and moved “the gift in there.” She never said which gift. Can OpenClaw figure it out from the Watch recordings?</p>
+</section>
+<section class="cases" id="clues">
+<h2>Change one clue</h2>
+<p style="margin-top:10px">Compare three recorded OpenClaw runs. Open a card’s notes to see what changed. All three end with “Where did we hide the presents?”</p>
+<nav id="cases" aria-label="Choose a recorded run">
+<button data-case="original" aria-pressed="true">Original</button>
+<button data-case="swap" aria-pressed="false">Swap the gifts</button>
+<button data-case="unclear" aria-pressed="false">Remove the clue</button>
+</nav>
+<div aria-live="polite"><p id="explain"></p><div class="cards" id="cards"></div></div>
+<details><summary>Listen to Santa and Alice’s four recordings</summary><div id="notes"></div></details>
+<h2>Try it with your own OpenClaw</h2>
+<p style="margin:12px 0">The <a href="https://github.com/KartikC/kaveri-gifts#run-it">instructions</a> take you from the audio files to the cards. You can also inspect the <a href="recordings.json">receipts and transcripts</a> and the <a href="result.json">answer</a> directly.</p>
+<p>I used one test account for both voices. The app screens are recordings from Apple’s simulators. The voices, story and recording times are fictional. The animated scenes and spoken readback were added in editing.</p>
+</section>
+<footer><span>Kartik Sathappan · December 2026</span><a href="https://dev.to/challenges/openclaw-2026-12-16">OpenClaw Challenge · Round 2</a></footer>
+</main>
+<script>
+const data={"captures": {"w2": {"time": "2026-12-20T15:30:00Z", "text": "And the drum is in the linen closet.", "sha256": "d3cc59df07872167e56c52d8f93ef8bcd033e6943f1d3b75f3b10fd5caf46084"}, "w3": {"time": "2026-12-20T16:08:00Z", "text": "Wait! I need the suitcase for our trip. I moved the gift in there to the piano bench.", "sha256": "aa4edce25807dc759cf2a0780a8e36db4cccab46873311307fb569dc29d5e16a"}, "w1": {"time": "2026-12-20T14:12:00Z", "text": "Ho ho ho ho ho. I hid the train in the blue suitcase and the skates under the stairs.", "sha256": "dd833b205e8df79c2bb025fd51d844e6d86cdfe0c2066a35a94e02a95436510b"}, "w4": {"time": "2026-12-20T16:40:00Z", "text": "Oh dear, where did we hide the presents?", "sha256": "2d128f53d0f334371a045d1d6dc64a3b8c9186c40071a6c14400e5693f38fbaf"}}, "original": [{"gift": "train", "place": "to the piano bench", "sources": ["w1", "w3"]}, {"gift": "skates", "place": "under the stairs", "sources": ["w1"]}, {"gift": "drum", "place": "in the linen closet", "sources": ["w2"]}], "swap": [{"gift": "skates", "place": "to the piano bench", "sources": ["w1", "w3"]}, {"gift": "train", "place": "under the stairs", "sources": ["w1"]}, {"gift": "drum", "place": "in the linen closet", "sources": ["w2"]}], "unclear": {"clarify": true}, "notes": {"original": "Santa put the train in the suitcase. Alice moved the gift inside to the piano bench.", "swap": "I changed the first transcript so the skates started in the suitcase. The same correction now moves the skates.", "unclear": "I changed the third transcript to “I moved one of the gifts to the piano bench.” There’s no clue about which one."}, "sources": {"original": {"w1": "Ho ho ho ho ho. I hid the train in the blue suitcase and the skates under the stairs.", "w2": "And the drum is in the linen closet.", "w3": "Wait! I need the suitcase for our trip. I moved the gift in there to the piano bench."}, "swap": {"w1": "I hid the skates in the blue suitcase and the train under the stairs.", "w2": "And the drum is in the linen closet.", "w3": "Wait! I need the suitcase for our trip. I moved the gift in there to the piano bench."}, "unclear": {"w1": "Ho ho ho ho ho. I hid the train in the blue suitcase and the skates under the stairs.", "w2": "And the drum is in the linen closet.", "w3": "I moved one of the gifts to the piano bench."}}};
+const $=id=>document.getElementById(id);
+const el=(tag,text)=>{const x=document.createElement(tag);if(text)x.textContent=text;return x};
+const film=$('film');
+function selectVideo(proof){
+ const src=proof?'the-run':'train';
+ film.pause();film.poster=proof?'technical.jpg':'poster.jpg';
+ film.src=src+'.mp4';film.querySelector('track').src=src+'.vtt';
+ film.setAttribute('aria-label',proof?'How it ran':'Where’s the train?');
+ $('mp4').href=film.src;
+ $('story').setAttribute('aria-pressed',String(!proof));$('proof').setAttribute('aria-pressed',String(proof));
+ film.load();
+}
+function choose(proof){
+ selectVideo(proof);
+ if(location.protocol!=='file:')history.replaceState(null,'',proof?'#run':'#film');
+}
+$('story').onclick=()=>choose(false);
+$('proof').onclick=()=>choose(true);
+function useHash(){
+ if(location.hash==='#run')selectVideo(true);
+ if(location.hash==='#film')selectVideo(false);
+}
+window.addEventListener('hashchange',useHash);
+useHash();
+function display(key){
+ document.querySelectorAll('[data-case]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.case===key)));
+ $('explain').textContent=data.notes[key];
+ $('cards').replaceChildren();
+ const cards=data[key];
+ if(cards.clarify){
+  const a=el('article');a.className='wide';
+  a.append(el('h3','Which gift moved?'),el('p','OpenClaw returned a request for clarification. Kaveri held back the cards.'));$('cards').append(a);return;
+ }
+ for(const card of cards){
+  const a=el('article'),im=el('img');im.src='art/'+card.gift+'.svg';im.alt='';
+  const upper=t=>t[0].toUpperCase()+t.slice(1);
+  const detail=el('details');
+  detail.append(el('summary',card.sources.map(s=>'Note 0'+s[1]).join(' + ')));
+  for(const s of card.sources){
+   const block=el('blockquote'), note=data.sources[key][s];
+   const changed=note!==data.captures[s].text;
+   block.append(el('strong',(s==='w1'?'Santa':'Alice')+(changed?' · edited transcript':'')),'“'+note+'”');
+   detail.append(block);
+  }
+  a.append(im,el('h3',upper(card.gift)),el('p',upper(card.place.replace(/^to the /,''))),detail);
+  $('cards').append(a);
+ }
+}
+document.querySelectorAll('[data-case]').forEach(b=>b.onclick=()=>display(b.dataset.case));
+display('original');
+for(let i=1;i<=4;i++){
+ const key='w'+i;const note=data.captures[key],row=el('div');row.className='item';
+ const label=(i===1||i===4?'Santa':'Alice')+' · '+(i===4?'Question':'Note 0'+i);
+ const desc=el('div');desc.append(el('strong',label),el('p',note.text));
+ const audio=el('audio');audio.src='audio/'+key+'.m4a';audio.preload='none';audio.controls=true;audio.setAttribute('aria-label',label);
+ row.append(desc,audio);$('notes').append(row);
+}
+document.addEventListener('play',e=>document.querySelectorAll('video,audio').forEach(m=>{if(m!==e.target)m.pause()}),true);
+</script>
+</html>

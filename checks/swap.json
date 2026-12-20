@@ -1,0 +1,24 @@
+[
+  {
+    "gift": "skates",
+    "place": "to the piano bench",
+    "sources": [
+      "w1",
+      "w3"
+    ]
+  },
+  {
+    "gift": "train",
+    "place": "under the stairs",
+    "sources": [
+      "w1"
+    ]
+  },
+  {
+    "gift": "drum",
+    "place": "in the linen closet",
+    "sources": [
+      "w2"
+    ]
+  }
+]

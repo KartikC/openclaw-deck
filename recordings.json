@@ -1,0 +1,46 @@
+{
+  "receipts": [
+    [
+      "w2",
+      201
+    ],
+    [
+      "w3",
+      201
+    ],
+    [
+      "w1",
+      201
+    ],
+    [
+      "w1",
+      200
+    ],
+    [
+      "w4",
+      201
+    ]
+  ],
+  "captures": {
+    "w2": {
+      "time": "2026-12-20T15:30:00Z",
+      "text": "And the drum is in the linen closet.",
+      "sha256": "d3cc59df07872167e56c52d8f93ef8bcd033e6943f1d3b75f3b10fd5caf46084"
+    },
+    "w3": {
+      "time": "2026-12-20T16:08:00Z",
+      "text": "Wait! I need the suitcase for our trip. I moved the gift in there to the piano bench.",
+      "sha256": "aa4edce25807dc759cf2a0780a8e36db4cccab46873311307fb569dc29d5e16a"
+    },
+    "w1": {
+      "time": "2026-12-20T14:12:00Z",
+      "text": "Ho ho ho ho ho. I hid the train in the blue suitcase and the skates under the stairs.",
+      "sha256": "dd833b205e8df79c2bb025fd51d844e6d86cdfe0c2066a35a94e02a95436510b"
+    },
+    "w4": {
+      "time": "2026-12-20T16:40:00Z",
+      "text": "Oh dear, where did we hide the presents?",
+      "sha256": "2d128f53d0f334371a045d1d6dc64a3b8c9186c40071a6c14400e5693f38fbaf"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" width="360" height="220"><ellipse fill="#bfd3da" opacity=".45" cx="180" cy="194" rx="121" ry="8"/><path fill="#c6d8e6" d="M123 70q-20-2-12-15 2-12 24-11 15-24 42-6 12-9 20-2 4 12-25 17l-36 1q-18 3-13 16"/>
+<rect x="192" y="71" width="80" height="88" rx="5" fill="#b50c38"/>
+<rect x="210" y="84" width="44" height="39" rx="6" fill="#ffe39c"/>
+<path stroke="#fff9ed" stroke-width="6" d="M216 109l16-17m-5 23 18-19"/>
+<path fill="#112d46" d="M182 74q-5-13 10-14h80q16 0 12 14zM113 108l-5-31h33l-6 31"/>
+<path fill="#eca82b" d="M105 76h39v9h-39z"/>
+<path fill="#276c82" d="M109 101h90v56H91v-38q0-18 18-18"/>
+<path fill="#98c1d1" d="M113 110h75v6h-75z"/>
+<path fill="#f2b644" d="M110 101h10v55h-10zm61 0h10v55h-10z"/>
+<path fill="#a80d35" d="M85 149h195v15H85zm8 13L68 185h49v-23"/>
+<circle cx="89" cy="122" r="11" fill="#fbcb57"/>
+<path stroke="#f7d28b" stroke-width="3" d="M131 171h108"/>
+<circle cx="136" cy="169" r="20" fill="#183449"/><circle cx="136" cy="169" r="14" fill="#f8d69a"/><circle cx="136" cy="169" r="9" fill="#b11437"/><circle cx="181" cy="169" r="20" fill="#183449"/><circle cx="181" cy="169" r="14" fill="#f8d69a"/><circle cx="181" cy="169" r="9" fill="#b11437"/><circle cx="238" cy="169" r="27" fill="#183449"/><circle cx="238" cy="169" r="21" fill="#f8d69a"/><circle cx="238" cy="169" r="16" fill="#b11437"/><path stroke="#faf6e6" stroke-width="6" stroke-linecap="round" d="M136 169h102"/><path fill="#e7a331" transform="translate(57 90) scale(1.0)" d="M0 -12Q1 0 10 0Q1 1 0 12Q-1 1 -10 0Q-1 -1 0 -12"/><path fill="#e7a331" transform="translate(295 142) scale(0.8)" d="M0 -12Q1 0 10 0Q1 1 0 12Q-1 1 -10 0Q-1 -1 0 -12"/><path fill="#e7a331" transform="translate(307 75) scale(1.2)" d="M0 -12Q1 0 10 0Q1 1 0 12Q-1 1 -10 0Q-1 -1 0 -12"/><path fill="#e7a331" transform="translate(74 135) scale(0.5)" d="M0 -12Q1 0 10 0Q1 1 0 12Q-1 1 -10 0Q-1 -1 0 -12"/><path fill="#e7a331" transform="translate(228 33) scale(0.6)" d="M0 -12Q1 0 10 0Q1 1 0 12Q-1 1 -10 0Q-1 -1 0 -12"/></svg>
