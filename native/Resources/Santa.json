@@ -1,0 +1,44 @@
+{
+  "captures": {
+    "w2": {
+      "time": "2026-12-20T15:30:00Z",
+      "text": "And the drum is in the linen closet."
+    },
+    "w3": {
+      "time": "2026-12-20T16:08:00Z",
+      "text": "Wait! I need the suitcase for our trip. I moved the gift in there to the piano bench."
+    },
+    "w1": {
+      "time": "2026-12-20T14:12:00Z",
+      "text": "Ho ho ho ho ho. I hid the train in the blue suitcase and the skates under the stairs."
+    },
+    "w4": {
+      "time": "2026-12-20T16:40:00Z",
+      "text": "Oh dear, where did we hide the presents?"
+    }
+  },
+  "results": [
+    {
+      "gift": "train",
+      "place": "to the piano bench",
+      "sources": [
+        "w1",
+        "w3"
+      ]
+    },
+    {
+      "gift": "skates",
+      "place": "under the stairs",
+      "sources": [
+        "w1"
+      ]
+    },
+    {
+      "gift": "drum",
+      "place": "in the linen closet",
+      "sources": [
+        "w2"
+      ]
+    }
+  ]
+}

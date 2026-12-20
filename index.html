@@ -2,15 +2,18 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Where’s the train? · Kaveri Capture</title>
+<title>Where’s the train? · Deck for OpenClaw</title>
 <meta name="description" content="Santa put a train in a suitcase. Alice moved it without saying what it was. An OpenClaw experiment on Apple Watch and iPhone Duo.">
-<meta property="og:title" content="Where’s the train?">
-<meta property="og:image" content="https://kartikc.github.io/kaveri-gifts/poster.jpg">
+<meta property="og:title" content="Where’s the train? · Deck for OpenClaw">
+<meta property="og:image" content="https://kartikc.github.io/openclaw-deck/poster.jpg">
 <meta property="og:image:alt" content="Santa checks his Watch while Alice holds up three gift cards on the open Duo.">
 <meta property="og:description" content="Three Watch notes, one missing train and an elf who needed her suitcase back. Watch the 47-second film.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@sathaxe">
+<meta name="author" content="Kartik Sathappan">
+<link rel="author" href="https://x.com/sathaxe">
 <meta name="theme-color" content="#101934">
-<link rel="icon" href="art/train.svg">
+<link rel="icon" href="art/deck.svg">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101934;color:#fff9e1;font:17px/1.5 system-ui,-apple-system,sans-serif}
 main{max-width:1040px;margin:auto;padding:0 clamp(15px,4vw,38px) 56px}
@@ -38,22 +41,52 @@ article a:focus-visible,article summary:focus-visible{outline-color:#992a3a}
 .item strong{color:#ffdf6f}.item audio{max-width:100%}code{color:#90f5d4;font-size:.94em}
 footer{font-size:15px;margin-top:30px;color:#becef2}
 @media(max-width:680px){.cards{grid-template-columns:1fr}article img{float:left;width:94px;height:83px;margin-right:12px}article{padding:12px}article p{font-size:19px}.item{grid-template-columns:minmax(0,1fr)}nav{gap:7px}button,.link{font-size:14px;padding:10px 13px}header{font-size:14px}section{padding-top:27px}#explain{min-height:0}video{border-radius:10px}}
+header div,.actions,.jump{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header img{border-radius:11px}header strong{font-size:18px}
+header .jump{gap:19px}
+header a{text-decoration:none}
+header a:hover{text-decoration:underline}
+#mp4{margin-left:auto;background:transparent;border:0;color:#a6dcfa;padding-right:0;text-decoration:underline}
+#mode{font-size:14px;color:#aabedc;margin-top:12px}
+#install{border-top:1px solid #39486e;margin-top:30px}
+#install h2{margin-bottom:12px}
+.showcase{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:35px;align-items:center;margin-top:25px}
+figure{position:relative;margin:0 0 28px;padding-right:8%}
+figure img{display:block;width:100%;border-radius:5%;box-shadow:0 6px 0 #070e21,0 13px 24px #050c2580}
+figure img+img{position:absolute;width:29%;bottom:-18px;right:0;border:3px solid #9faebb;border-radius:25%;box-shadow:0 3px 0 #06112d,0 9px 25px #080f2e70}
+aside{font-size:16px}aside p{margin-top:10px}aside .actions{margin-bottom:12px}.primary{background:#ffdb4b;color:#101934;border-color:#ffdb4b}
+#ask{background:#1a2949;border:1px solid #44577d;border-radius:16px;padding:17px 21px;margin:16px 0;overflow-wrap:anywhere}
+#ask .row{margin-bottom:9px}#ask button{padding:8px 14px;font-size:14px;background:#294069}
+#prompt{max-width:none;font-size:16px;user-select:all}
+#copyState{font-size:14px;display:block;color:#a2efd8}
+#copyState:empty{display:none}
+#install p,#about{max-width:80ch}
+#fine{font-size:15px;margin:24px 0 0;line-height:1.55}
+#install .row h3{font-size:17px}#cases{gap:8px}
+@media(max-width:800px){.showcase{grid-template-columns:1fr;gap:12px}figure{max-width:500px}#mp4{margin-left:0}#chooser{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#mp4{text-align:center;padding:11px 0}header{gap:10px}#chooser button{padding:12px 6px}}
+@media(max-width:520px){header img{width:31px;height:31px}header strong{font-size:15px}header div{gap:9px}header .jump{gap:14px}header{padding:14px 0}#chooser button,#mp4{font-size:13px}#ask{padding:15px}#prompt{font-size:15px}#cases button{padding:10px;font-size:13px}#mode{font-size:13px}#about{font-size:16px}#install h2{font-size:27px}}
+@media(max-width:370px){#chooser button{font-size:12px}header .jump{gap:13px}}
 </style>
 <main>
-<header><strong>Kaveri Capture × OpenClaw</strong><a href="https://github.com/KartikC/kaveri-gifts">Source code ↗</a></header>
+<header>
+<div><img src="art/deck.svg" alt="" width="39" height="39"><strong>Deck for OpenClaw</strong><a href="https://x.com/sathaxe">by @sathaxe</a></div>
+<div class="jump"><a href="#install">Get Deck ↓</a><a href="https://github.com/KartikC/openclaw-deck">GitHub ↗</a></div>
+</header>
 <video id="film" aria-label="Where’s the train?" controls playsinline preload="none" poster="poster.jpg" src="train.mp4"><track src="train.vtt" kind="captions" srclang="en" label="English"></video>
-<nav aria-label="Choose a video">
-<button id="story" aria-pressed="true">The short film · 0:47</button>
-<button id="proof" aria-pressed="false">How it ran · 0:35</button>
+<nav id="chooser" aria-label="Choose a video">
+<button id="story" aria-pressed="true">Short film · 0:47</button>
+<button id="proof" aria-pressed="false">The retry test · 0:35</button>
+<button id="paired" aria-pressed="false">Watch to phone · 0:26</button>
 <a class="link" id="mp4" href="train.mp4" download>Download MP4</a>
 </nav>
+<p id="mode" aria-live="polite">I put real simulator footage in a little Christmas movie. Santa and Alice have generated voices.</p>
 <section>
 <h1>Where’s the train?</h1>
-<p id="about">Santa hid it in a suitcase. Alice needed the suitcase and moved “the gift in there.” She never said which gift. Can OpenClaw figure it out from the Watch recordings?</p>
+<p id="about">Santa hid it in a suitcase. Alice needed the suitcase and moved “the gift in there.” She never says “train.” I wanted to see if OpenClaw would know which present moved when Santa asked for all three.</p>
 </section>
 <section class="cases" id="clues">
 <h2>Change one clue</h2>
-<p style="margin-top:10px">Compare three recorded OpenClaw runs. Open a card’s notes to see what changed. All three end with “Where did we hide the presents?”</p>
+<p style="margin-top:10px">Compare three recorded OpenClaw runs. Open a card’s notes to see what changed. All three end with “Oh dear, where did we hide the presents?”</p>
 <nav id="cases" aria-label="Choose a recorded run">
 <button data-case="original" aria-pressed="true">Original</button>
 <button data-case="swap" aria-pressed="false">Swap the gifts</button>
@@ -61,38 +94,73 @@ footer{font-size:15px;margin-top:30px;color:#becef2}
 </nav>
 <div aria-live="polite"><p id="explain"></p><div class="cards" id="cards"></div></div>
 <details><summary>Listen to Santa and Alice’s four recordings</summary><div id="notes"></div></details>
-<h2>Try it with your own OpenClaw</h2>
-<p style="margin:12px 0">The <a href="https://github.com/KartikC/kaveri-gifts#run-it">instructions</a> take you from the audio files to the cards. You can also inspect the <a href="recordings.json">receipts and transcripts</a> and the <a href="result.json">answer</a> directly.</p>
-<p>I used one test account for both voices. The app screens are recordings from Apple’s simulators. The voices, story and recording times are fictional. The animated scenes and spoken readback were added in editing.</p>
+<p>Here are the <a href="recordings.json">recordings and retry receipts</a>, <a href="result.json">OpenClaw’s answer</a> and the <a href="https://github.com/KartikC/openclaw-deck#run-it">Python version</a> you can run without an Apple device.</p>
 </section>
-<footer><span>Kartik Sathappan · December 2026</span><a href="https://dev.to/challenges/openclaw-2026-12-16">OpenClaw Challenge · Round 2</a></footer>
+<section id="install">
+<h2>Try Deck with your own OpenClaw</h2>
+<p>If your agent’s called Holly, you get Holly’s Deck. Record something on your Watch and the answer comes back to your wrist. Open the Duo and you can flip through the cards.</p>
+<div class="showcase">
+<figure>
+<img src="native/screens/duo.jpg" width="1480" style="height:auto" loading="lazy" alt="Holly’s Deck on an open iPhone Duo. The train has moved to the piano bench.">
+<img src="native/screens/reply.png" width="374" style="height:auto" loading="lazy" alt="The same three hiding places on the Watch with a Listen button.">
+</figure>
+<aside>
+<div class="actions"><a id="download" class="link primary" href="https://github.com/KartikC/openclaw-deck/releases/download/v1.0.0/Deck-1.0.0.zip">Download Deck 1.0.0</a><a href="https://github.com/KartikC/openclaw-deck/tree/main/native">Setup guide ↗</a></div>
+<p>The ZIP includes the iPhone and Apple Watch source, the bridge and a setup skill. You’ll need a Mac with Xcode to build and sign the apps.</p>
+<p>Open <code>native/Deck.xcodeproj</code> and run Deck on an iPhone simulator to see the sample cards offline.</p>
+</aside>
+</div>
+<div id="ask">
+<div class="row"><h3>Send this to your OpenClaw</h3><button id="copy">Copy instructions</button></div>
+<p id="prompt">Set up Deck for my iPhone and Apple Watch. Get v1.0.0 from https://github.com/KartikC/openclaw-deck and follow skills/deck/SKILL.md. Use my OpenClaw agent’s name for the apps. Set up Whisper and Piper locally. Keep it private to my Tailscale login. Check with me before changing my OpenClaw config. Test it, then give me the private HTTPS address, the Mac command to name the apps and the command to restart the bridge.</p>
+<span id="copyState" role="status"></span>
+</div>
+<p>Use a trusted single-user host and an iPhone on the same tailnet. Connect the phone to the private address your agent gives you. Open the app on the Watch. For the gift demo, tap <strong>Try Santa’s notes</strong> in iPhone settings. Your model will get four requests. Provider charges may apply.</p>
+<p id="fine">The film and retry test show my original apps in Apple's simulators. I scripted the card turns and added the readback in editing. “Watch to phone” shows the downloadable build connected to my own OpenClaw. You hear its actual audio reply. I used fictional notes and shortened the waits.</p>
+</section>
+<footer><span>Made by <a href="https://x.com/sathaxe">Kartik Sathappan</a> · December 2026</span><a href="https://dev.to/challenges/openclaw-2026-12-16">OpenClaw Challenge · Round 2</a></footer>
 </main>
 <script>
 const data={"captures": {"w2": {"time": "2026-12-20T15:30:00Z", "text": "And the drum is in the linen closet.", "sha256": "d3cc59df07872167e56c52d8f93ef8bcd033e6943f1d3b75f3b10fd5caf46084"}, "w3": {"time": "2026-12-20T16:08:00Z", "text": "Wait! I need the suitcase for our trip. I moved the gift in there to the piano bench.", "sha256": "aa4edce25807dc759cf2a0780a8e36db4cccab46873311307fb569dc29d5e16a"}, "w1": {"time": "2026-12-20T14:12:00Z", "text": "Ho ho ho ho ho. I hid the train in the blue suitcase and the skates under the stairs.", "sha256": "dd833b205e8df79c2bb025fd51d844e6d86cdfe0c2066a35a94e02a95436510b"}, "w4": {"time": "2026-12-20T16:40:00Z", "text": "Oh dear, where did we hide the presents?", "sha256": "2d128f53d0f334371a045d1d6dc64a3b8c9186c40071a6c14400e5693f38fbaf"}}, "original": [{"gift": "train", "place": "to the piano bench", "sources": ["w1", "w3"]}, {"gift": "skates", "place": "under the stairs", "sources": ["w1"]}, {"gift": "drum", "place": "in the linen closet", "sources": ["w2"]}], "swap": [{"gift": "skates", "place": "to the piano bench", "sources": ["w1", "w3"]}, {"gift": "train", "place": "under the stairs", "sources": ["w1"]}, {"gift": "drum", "place": "in the linen closet", "sources": ["w2"]}], "unclear": {"clarify": true}, "notes": {"original": "Santa put the train in the suitcase. Alice moved the gift inside to the piano bench.", "swap": "I changed the first transcript so the skates started in the suitcase. The same correction now moves the skates.", "unclear": "I changed the third transcript to “I moved one of the gifts to the piano bench.” There’s no clue about which one."}, "sources": {"original": {"w1": "Ho ho ho ho ho. I hid the train in the blue suitcase and the skates under the stairs.", "w2": "And the drum is in the linen closet.", "w3": "Wait! I need the suitcase for our trip. I moved the gift in there to the piano bench."}, "swap": {"w1": "I hid the skates in the blue suitcase and the train under the stairs.", "w2": "And the drum is in the linen closet.", "w3": "Wait! I need the suitcase for our trip. I moved the gift in there to the piano bench."}, "unclear": {"w1": "Ho ho ho ho ho. I hid the train in the blue suitcase and the skates under the stairs.", "w2": "And the drum is in the linen closet.", "w3": "I moved one of the gifts to the piano bench."}}};
 const $=id=>document.getElementById(id);
 const el=(tag,text)=>{const x=document.createElement(tag);if(text)x.textContent=text;return x};
 const film=$('film');
-function selectVideo(proof){
- const src=proof?'the-run':'train';
- film.pause();film.poster=proof?'technical.jpg':'poster.jpg';
+const movies={
+ story:['train','poster','Where’s the train?','#film',$('mode').textContent],
+ proof:['the-run','technical','The retry test','#run','I sent the first note late, then again. Here’s what reached OpenClaw and what came back.'],
+ paired:['paired','paired','Watch to phone','#watch','I sent Alice’s recording from the iPhone and Santa’s question from the paired Watch. You hear the reply file saved on both.']
+};
+function selectVideo(key){
+ const [src,poster,title,hash,caption]=movies[key];
+ film.pause();film.poster=poster+'.jpg';
  film.src=src+'.mp4';film.querySelector('track').src=src+'.vtt';
- film.setAttribute('aria-label',proof?'How it ran':'Where’s the train?');
+ film.setAttribute('aria-label',title);
  $('mp4').href=film.src;
- $('story').setAttribute('aria-pressed',String(!proof));$('proof').setAttribute('aria-pressed',String(proof));
+ $('mode').textContent=caption;
+ for(const id of Object.keys(movies))$(id).setAttribute('aria-pressed',String(id===key));
  film.load();
 }
-function choose(proof){
- selectVideo(proof);
- if(location.protocol!=='file:')history.replaceState(null,'',proof?'#run':'#film');
+for(const [id,movie] of Object.entries(movies)){
+ $(id).onclick=()=>{
+   selectVideo(id);
+   if(location.protocol!=='file:')history.replaceState(null,'',movie[3]);
+ };
 }
-$('story').onclick=()=>choose(false);
-$('proof').onclick=()=>choose(true);
 function useHash(){
- if(location.hash==='#run')selectVideo(true);
- if(location.hash==='#film')selectVideo(false);
+ for(const [id,movie] of Object.entries(movies))if(location.hash===movie[3])selectVideo(id);
 }
 window.addEventListener('hashchange',useHash);
 useHash();
+$('copy').onclick=async()=>{
+ try{
+  await navigator.clipboard.writeText($('prompt').textContent);
+  $('copyState').textContent='Copied. Paste it into your private OpenClaw chat.';
+ }catch{
+  const range=document.createRange();range.selectNodeContents($('prompt'));
+  const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
+  $('copyState').textContent='The instructions are selected. Copy them, then paste into your OpenClaw chat.';
+ }
+};
 function display(key){
  document.querySelectorAll('[data-case]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.case===key)));
  $('explain').textContent=data.notes[key];
@@ -100,7 +168,7 @@ function display(key){
  const cards=data[key];
  if(cards.clarify){
   const a=el('article');a.className='wide';
-  a.append(el('h3','Which gift moved?'),el('p','OpenClaw returned a request for clarification. Kaveri held back the cards.'));$('cards').append(a);return;
+  a.append(el('h3','Which gift moved?'),el('p','Without the suitcase clue, OpenClaw asked which present Alice had moved.'));$('cards').append(a);return;
  }
  for(const card of cards){
   const a=el('article'),im=el('img');im.src='art/'+card.gift+'.svg';im.alt='';

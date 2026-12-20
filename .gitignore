@@ -3,3 +3,14 @@ __pycache__/
 .DS_Store
 *.pyc
 .ruff_cache/
+*.xcuserstate
+xcuserdata/
+DerivedData/
+*.xcresult
+*.sqlite*
+*.onnx*
+.env
+.env.*
+*.xcconfig.local
+runtime/
+Deck.local.xcconfig

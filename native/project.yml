@@ -1,0 +1,64 @@
+name: Deck
+options:
+  deploymentTarget:
+    iOS: '18.0'
+    watchOS: '11.0'
+configFiles:
+  Debug: Deck.xcconfig
+  Release: Deck.xcconfig
+settings:
+  base:
+    SWIFT_VERSION: '5.0'
+    CODE_SIGN_STYLE: Automatic
+    TARGETED_DEVICE_FAMILY: '1'
+    CURRENT_PROJECT_VERSION: '1'
+    MARKETING_VERSION: '1.0'
+    ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    GENERATE_INFOPLIST_FILE: NO
+targets:
+  Deck:
+    type: application
+    platform: iOS
+    sources:
+      - Shared
+      - Phone
+      - Resources
+      - ../GiftFace.swift
+      - ../audio/w1.m4a
+      - ../audio/w2.m4a
+      - ../audio/w3.m4a
+      - ../audio/w4.m4a
+    dependencies:
+      - target: DeckWatch
+        embed: true
+    settings:
+      base:
+        INFOPLIST_FILE: Phone/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: $(DECK_PHONE_ID)
+  DeckWatch:
+    type: application
+    platform: watchOS
+    sources:
+      - Shared
+      - Watch
+      - Resources
+      - ../audio/w1.m4a
+      - ../audio/w2.m4a
+      - ../audio/w3.m4a
+      - ../audio/w4.m4a
+    settings:
+      base:
+        INFOPLIST_FILE: Watch/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: $(DECK_PHONE_ID).watchkitapp
+        TARGETED_DEVICE_FAMILY: '4'
+        SDKROOT: watchos
+schemes:
+  Deck:
+    build:
+      targets:
+        Deck: all
+  DeckWatch:
+    build:
+      targets:
+        DeckWatch: all

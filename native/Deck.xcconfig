@@ -1,0 +1,4 @@
+// Shared across iPhone and Watch. Run personalize.py for local overrides.
+DECK_DISPLAY_NAME = Deck
+DECK_PHONE_ID = org.example.Deck
+#include? "Deck.local.xcconfig"

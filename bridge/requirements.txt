@@ -1,0 +1,4 @@
+waitress==3.0.2
+faster-whisper==1.2.1
+piper-tts==1.9.2
+imageio-ffmpeg==0.8.2
